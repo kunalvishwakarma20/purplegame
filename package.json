@@ -1,0 +1,21 @@
+{
+  "name": "sociallegendsplay",
+  "version": "1.0.0",
+  "description": "Cyber Legends Casino - Static Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "polymer serve",
+    "build": "polymer build",
+    "serve": "polymer serve"
+  },
+  "dependencies": {
+    "@polymer/polymer": "^3.5.1",
+    "@webcomponents/webcomponentsjs": "^2.6.0"
+  },
+  "devDependencies": {
+    "polymer-cli": "^1.9.11"
+  },
+  "keywords": ["casino", "cyberpunk", "static", "website"],
+  "author": "SocialLegendsPlay",
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://sociallegendsplay.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Disallow admin or sensitive areas (if any)
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+
+# Allow all main content
+Allow: /index.html
+Allow: /contact.html
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /game1.html
+Allow: /game2.html
+Allow: /game3.html
+Allow: /game4.html
+Allow: /game5.html
+Allow: /game6.html
+
+# Allow static assets
+Allow: /styles.css
+Allow: /script.js
+Allow: /components.js
+Allow: /logo.svg
+Allow: /favicon.svg
+
