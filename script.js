@@ -22,15 +22,17 @@ const games = [
   },
   {
     id: 4,
-    name: "Legend of Cleopatra Megaways™",
-    image: "https://www.playson.com/fmc/400-400/d790/bb44/12ed/legend_of_cleopatra_megaways.webp",
-    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=legend_of_cleopatra_megaways_mob&lang=en"
+    name: "Burning Wins: Classic 5 Lines",
+    provider: "Playson",
+    image: "https://www.playson.com/fmc/400-400/8349/ed61/7c27/burning_wins_5_lines.webp",
+    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=burning_wins_mob&lang=en"
   },
   {
     id: 5,
-    name: "Divine Dragon: Hold and Win",
-    image: "https://www.playson.com/fmc/400-400/dc81/d506/78a3/divine_dragon.webp",
-    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=divine_dragon_mob&lang=en"
+    name: "Joker Expand: 5 Lines",
+    provider: "Playson",
+    image: "https://www.playson.com/fmc/400-400/af04/99bc/42b4/joker_expand_5_lines.webp",
+    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=joker_expand_mob&lang=en"
   },
   {
     id: 6,

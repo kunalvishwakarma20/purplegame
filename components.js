@@ -1,279 +1,277 @@
-<!-- Polymer.js Game Card Component -->
-<script type="module">
-  // Define the game-card custom element
-  class GameCard extends HTMLElement {
-    constructor() {
-      super();
-      this.attachShadow({ mode: 'open' });
-    }
+// Polymer.js Game Card Component
+// Define the game-card custom element
+class GameCard extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
 
-    static get observedAttributes() {
-      return ['game-id', 'game-name', 'game-image', 'game-iframe'];
-    }
+  static get observedAttributes() {
+    return ['game-id', 'game-name', 'game-image', 'game-iframe'];
+  }
 
-    connectedCallback() {
-      this.render();
-      this.addEventListeners();
-    }
+  connectedCallback() {
+    this.render();
+    this.addEventListeners();
+  }
 
-    render() {
-      const gameId = this.getAttribute('game-id');
-      const gameName = this.getAttribute('game-name');
-      const gameImage = this.getAttribute('game-image');
+  render() {
+    const gameId = this.getAttribute('game-id');
+    const gameName = this.getAttribute('game-name');
+    const gameImage = this.getAttribute('game-image');
+    
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(15px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 20px;
+          padding: 1.5rem;
+          text-align: center;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+        }
+
+        :host(:hover) {
+          transform: translateY(-10px);
+          box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+          border-color: #00ffff;
+        }
+
+        :host::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+          transition: left 0.5s ease;
+        }
+
+        :host(:hover)::before {
+          left: 100%;
+        }
+
+        .game-image {
+          width: 100%;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 10px;
+          margin-bottom: 1rem;
+          transition: all 0.3s ease;
+        }
+
+        :host(:hover) .game-image {
+          filter: brightness(1.2) drop-shadow(0 0 20px #0080ff);
+        }
+
+        .game-name {
+          font-size: 1.3rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          color: #ff00ff;
+          text-shadow: 0 0 10px #ff00ff;
+          font-family: 'Courier New', monospace;
+        }
+
+        .play-button {
+          background: linear-gradient(45deg, #40e0d0, #0080ff);
+          color: #ffffff;
+          border: none;
+          padding: 0.8rem 1.5rem;
+          border-radius: 25px;
+          font-weight: bold;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          animation: buttonFlicker 3s infinite;
+          font-family: 'Courier New', monospace;
+        }
+
+        @keyframes buttonFlicker {
+          0%, 90%, 100% { opacity: 1; }
+          95% { opacity: 0.8; }
+        }
+
+        .play-button:hover {
+          transform: scale(1.1);
+          box-shadow: 0 0 25px #40e0d0;
+        }
+
+        .play-button:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          transform: none;
+        }
+      </style>
       
-      this.shadowRoot.innerHTML = `
-        <style>
-          :host {
-            display: block;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-          }
+      <img src="${gameImage}" alt="${gameName}" class="game-image" loading="lazy">
+      <h3 class="game-name">${gameName}</h3>
+      <button class="play-button" data-game-id="${gameId}">Play Now</button>
+    `;
+  }
 
-          :host(:hover) {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
-            border-color: #00ffff;
-          }
-
-          :host::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
-            transition: left 0.5s ease;
-          }
-
-          :host(:hover)::before {
-            left: 100%;
-          }
-
-          .game-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
-          }
-
-          :host(:hover) .game-image {
-            filter: brightness(1.2) drop-shadow(0 0 20px #0080ff);
-          }
-
-          .game-name {
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-            color: #ff00ff;
-            text-shadow: 0 0 10px #ff00ff;
-            font-family: 'Courier New', monospace;
-          }
-
-          .play-button {
-            background: linear-gradient(45deg, #40e0d0, #0080ff);
-            color: #ffffff;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            animation: buttonFlicker 3s infinite;
-            font-family: 'Courier New', monospace;
-          }
-
-          @keyframes buttonFlicker {
-            0%, 90%, 100% { opacity: 1; }
-            95% { opacity: 0.8; }
-          }
-
-          .play-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 25px #40e0d0;
-          }
-
-          .play-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-          }
-        </style>
-        
-        <img src="${gameImage}" alt="${gameName}" class="game-image" loading="lazy">
-        <h3 class="game-name">${gameName}</h3>
-        <button class="play-button" data-game-id="${gameId}">Play Now</button>
-      `;
-    }
-
-    addEventListeners() {
-      const playButton = this.shadowRoot.querySelector('.play-button');
-      if (playButton) {
-        playButton.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const gameId = e.target.getAttribute('data-game-id');
-          this.dispatchEvent(new CustomEvent('game-selected', {
-            detail: { gameId },
-            bubbles: true
-          }));
-        });
-      }
-    }
-
-    attributeChangedCallback(name, oldValue, newValue) {
-      if (oldValue !== newValue) {
-        this.render();
-        this.addEventListeners();
-      }
+  addEventListeners() {
+    const playButton = this.shadowRoot.querySelector('.play-button');
+    if (playButton) {
+      playButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const gameId = e.target.getAttribute('data-game-id');
+        this.dispatchEvent(new CustomEvent('game-selected', {
+          detail: { gameId },
+          bubbles: true
+        }));
+      });
     }
   }
 
-  // Define the age-verification custom element
-  class AgeVerification extends HTMLElement {
-    constructor() {
-      super();
-      this.attachShadow({ mode: 'open' });
-    }
-
-    connectedCallback() {
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue !== newValue) {
       this.render();
       this.addEventListeners();
     }
+  }
+}
 
-    render() {
-      this.shadowRoot.innerHTML = `
-        <style>
-          :host {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 3000;
-            backdrop-filter: blur(10px);
-          }
+// Define the age-verification custom element
+class AgeVerification extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
 
-          .age-modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #1a1a2e;
-            border: 3px solid #ff00ff;
-            border-radius: 25px;
-            padding: 3rem;
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 0 50px rgba(255, 0, 255, 0.5);
-            font-family: 'Courier New', monospace;
-          }
+  connectedCallback() {
+    this.render();
+    this.addEventListeners();
+  }
 
-          h2 {
-            color: #ff00ff;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            text-shadow: 0 0 15px #ff00ff;
-          }
+  render() {
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.95);
+          z-index: 3000;
+          backdrop-filter: blur(10px);
+        }
 
-          p {
-            color: #b0b0b0;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-          }
+        .age-modal-content {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background: #1a1a2e;
+          border: 3px solid #ff00ff;
+          border-radius: 25px;
+          padding: 3rem;
+          text-align: center;
+          max-width: 500px;
+          width: 90%;
+          box-shadow: 0 0 50px rgba(255, 0, 255, 0.5);
+          font-family: 'Courier New', monospace;
+        }
 
-          .age-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-          }
+        h2 {
+          color: #ff00ff;
+          font-size: 2rem;
+          margin-bottom: 1rem;
+          text-shadow: 0 0 15px #ff00ff;
+        }
 
-          .age-button {
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.1rem;
-            font-family: 'Courier New', monospace;
-          }
+        p {
+          color: #b0b0b0;
+          margin-bottom: 2rem;
+          font-size: 1.1rem;
+        }
 
-          .age-confirm {
-            background: linear-gradient(45deg, #00ffff, #0080ff);
-            color: #ffffff;
-          }
+        .age-buttons {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+        }
 
-          .age-confirm:hover {
-            box-shadow: 0 0 25px #00ffff;
-            transform: scale(1.05);
-          }
+        .age-button {
+          padding: 1rem 2rem;
+          border: none;
+          border-radius: 25px;
+          font-weight: bold;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 1.1rem;
+          font-family: 'Courier New', monospace;
+        }
 
-          .age-deny {
-            background: linear-gradient(45deg, #ff4444, #cc0000);
-            color: #ffffff;
-          }
+        .age-confirm {
+          background: linear-gradient(45deg, #00ffff, #0080ff);
+          color: #ffffff;
+        }
 
-          .age-deny:hover {
-            box-shadow: 0 0 25px #ff4444;
-            transform: scale(1.05);
-          }
-        </style>
-        
-        <div class="age-modal-content">
-          <h2>🔞 Age Verification Required</h2>
-          <p>You must be 18 or older to access this cyber casino. This site contains simulated gambling content for entertainment purposes only.</p>
-          <div class="age-buttons">
-            <button class="age-button age-confirm">I am 18+</button>
-            <button class="age-button age-deny">I am under 18</button>
-          </div>
+        .age-confirm:hover {
+          box-shadow: 0 0 25px #00ffff;
+          transform: scale(1.05);
+        }
+
+        .age-deny {
+          background: linear-gradient(45deg, #ff4444, #cc0000);
+          color: #ffffff;
+        }
+
+        .age-deny:hover {
+          box-shadow: 0 0 25px #ff4444;
+          transform: scale(1.05);
+        }
+      </style>
+      
+      <div class="age-modal-content">
+        <h2>🔞 Age Verification Required</h2>
+        <p>You must be 18 or older to access this cyber casino. This site contains simulated gambling content for entertainment purposes only.</p>
+        <div class="age-buttons">
+          <button class="age-button age-confirm">I am 18+</button>
+          <button class="age-button age-deny">I am under 18</button>
         </div>
-      `;
+      </div>
+    `;
+  }
+
+  addEventListeners() {
+    const confirmButton = this.shadowRoot.querySelector('.age-confirm');
+    const denyButton = this.shadowRoot.querySelector('.age-deny');
+
+    if (confirmButton) {
+      confirmButton.addEventListener('click', () => {
+        this.dispatchEvent(new CustomEvent('age-confirmed', {
+          bubbles: true
+        }));
+      });
     }
 
-    addEventListeners() {
-      const confirmButton = this.shadowRoot.querySelector('.age-confirm');
-      const denyButton = this.shadowRoot.querySelector('.age-deny');
-
-      if (confirmButton) {
-        confirmButton.addEventListener('click', () => {
-          this.dispatchEvent(new CustomEvent('age-confirmed', {
-            bubbles: true
-          }));
-        });
-      }
-
-      if (denyButton) {
-        denyButton.addEventListener('click', () => {
-          this.dispatchEvent(new CustomEvent('age-denied', {
-            bubbles: true
-          }));
-        });
-      }
-    }
-
-    show() {
-      this.style.display = 'block';
-    }
-
-    hide() {
-      this.style.display = 'none';
+    if (denyButton) {
+      denyButton.addEventListener('click', () => {
+        this.dispatchEvent(new CustomEvent('age-denied', {
+          bubbles: true
+        }));
+      });
     }
   }
 
-  // Register the custom elements
-  customElements.define('game-card', GameCard);
-  customElements.define('age-verification', AgeVerification);
-</script>
+  show() {
+    this.style.display = 'block';
+  }
+
+  hide() {
+    this.style.display = 'none';
+  }
+}
+
+// Register the custom elements
+customElements.define('game-card', GameCard);
+customElements.define('age-verification', AgeVerification);

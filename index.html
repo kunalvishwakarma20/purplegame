@@ -156,7 +156,9 @@
     <!-- Header -->
     <header class="header">
         <div class="header-content">
-            <img src="logo.svg" alt="SocialLegendsPlay Logo" class="logo">
+            <a href="/" class="logo-link">
+                <img src="logo.svg" alt="SocialLegendsPlay Logo" class="logo">
+            </a>
             <nav>
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
@@ -188,6 +190,50 @@
         
         <div class="games-grid" id="gamesGrid">
             <!-- Games will be dynamically loaded here using Polymer components -->
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section class="featured-games-section">
+        <h2 class="section-title">Featured Cyber Slots</h2>
+        <p class="section-subtitle">
+            Experience our most popular cyber-powered slot adventures
+        </p>
+        
+        <div class="featured-games-container">
+            <div class="featured-game-card" data-game-id="4">
+                <div class="game-image-container">
+                    <img src="https://www.playson.com/fmc/400-400/8349/ed61/7c27/burning_wins_5_lines.webp" 
+                         alt="Burning Wins: Classic 5 Lines" class="game-image">
+                    <div class="game-overlay">
+                        <button class="play-button" onclick="openGameModal(4)">
+                            <span class="play-icon">▶</span>
+                            Play Now
+                        </button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Burning Wins: Classic 5 Lines</h3>
+                    <p class="game-provider">Playson</p>
+                </div>
+            </div>
+            
+            <div class="featured-game-card" data-game-id="5">
+                <div class="game-image-container">
+                    <img src="https://www.playson.com/fmc/400-400/af04/99bc/42b4/joker_expand_5_lines.webp" 
+                         alt="Joker Expand: 5 Lines" class="game-image">
+                    <div class="game-overlay">
+                        <button class="play-button" onclick="openGameModal(5)">
+                            <span class="play-icon">▶</span>
+                            Play Now
+                        </button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Joker Expand: 5 Lines</h3>
+                    <p class="game-provider">Playson</p>
+                </div>
+            </div>
         </div>
     </section>
 
