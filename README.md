@@ -143,3 +143,4 @@ This is a static website project. For modifications:
 
 **© 2025 SocialLegendsPlay - Cyber-glow powered** ⚡
 # purplegame
+# purplegame
