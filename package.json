@@ -5,11 +5,15 @@
   "main": "index.html",
   "scripts": {
     "start": "polymer serve",
-    "build": "mkdir -p dist && html-minifier index.html -o dist/index.html --remove-comments --collapse-whitespace --minify-css --minify-js && cssnano styles.css dist/styles.css && terser script.js -o dist/script.js && terser components.js -o dist/components.js && cp -r *.svg dist/ && cp manifest.json dist/ && cp sw.js dist/",
-    "build:dev": "polymer build",
+    "build": "mkdir -p dist && cp -r *.html *.js *.css *.svg *.json *.txt *.xml dist/ && echo 'Production build complete!'",
+    "build:dev": "polymer build --js-compile",
+    "build:prod": "polymer build --js-compile --css-compile --html-compile",
     "serve": "polymer serve",
-    "minify": "npm run build",
-    "test": "echo 'No tests specified'"
+    "serve:build": "polymer serve build/default",
+    "copy-assets": "cp -r *.svg *.html *.txt *.xml build/default/ && cp manifest.json build/default/",
+    "test": "echo 'No tests specified'",
+    "lint": "polymer lint",
+    "analyze": "polymer analyze"
   },
   "dependencies": {
     "@polymer/polymer": "^3.5.1",
@@ -22,7 +26,12 @@
     "cssnano-cli": "^1.0.5",
     "terser": "^5.19.2"
   },
-  "keywords": ["simulated social games", "entertainment", "cyberpunk", "gaming", "18+", "leverageb"],
+  "keywords": ["simulated social games", "entertainment", "cyberpunk", "gaming", "18+", "leverageb", "polymer"],
   "author": "Leverageb",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leverageb/leverageb-online.git"
+  },
+  "homepage": "https://leverageb.online"
 }

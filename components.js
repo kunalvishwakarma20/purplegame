@@ -1,9 +1,12 @@
-// Polymer.js Game Card Component
-// Define the game-card custom element
+// Leverageb Polymer.js Components - Production Optimized
+// Game Card Component with Shadow DOM
 class GameCard extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
+    this._gameId = null;
+    this._gameName = null;
+    this._gameImage = null;
   }
 
   static get observedAttributes() {
@@ -13,6 +16,10 @@ class GameCard extends HTMLElement {
   connectedCallback() {
     this.render();
     this.addEventListeners();
+  }
+
+  disconnectedCallback() {
+    this.removeEventListeners();
   }
 
   render() {
@@ -34,6 +41,7 @@ class GameCard extends HTMLElement {
           position: relative;
           overflow: hidden;
           cursor: pointer;
+          will-change: transform;
         }
 
         :host(:hover) {
@@ -64,6 +72,7 @@ class GameCard extends HTMLElement {
           border-radius: 10px;
           margin-bottom: 1rem;
           transition: all 0.3s ease;
+          loading: lazy;
         }
 
         :host(:hover) .game-image {
@@ -90,6 +99,7 @@ class GameCard extends HTMLElement {
           transition: all 0.3s ease;
           animation: buttonFlicker 3s infinite;
           font-family: 'Courier New', monospace;
+          will-change: transform;
         }
 
         @keyframes buttonFlicker {
@@ -107,25 +117,39 @@ class GameCard extends HTMLElement {
           cursor: not-allowed;
           transform: none;
         }
+
+        .play-button:focus {
+          outline: 2px solid #00ffff;
+          outline-offset: 2px;
+        }
       </style>
       
-      <img src="${gameImage}" alt="${gameName}" class="game-image" loading="lazy">
+      <img src="${gameImage}" alt="${gameName}" class="game-image" loading="lazy" decoding="async">
       <h3 class="game-name">${gameName}</h3>
-      <button class="play-button" data-game-id="${gameId}">Play Now</button>
+      <button class="play-button" data-game-id="${gameId}" aria-label="Play ${gameName}">Play Now</button>
     `;
   }
 
   addEventListeners() {
     const playButton = this.shadowRoot.querySelector('.play-button');
     if (playButton) {
-      playButton.addEventListener('click', (e) => {
+      this._playButtonHandler = (e) => {
         e.stopPropagation();
         const gameId = e.target.getAttribute('data-game-id');
         this.dispatchEvent(new CustomEvent('game-selected', {
           detail: { gameId },
-          bubbles: true
+          bubbles: true,
+          composed: true
         }));
-      });
+      };
+      playButton.addEventListener('click', this._playButtonHandler);
+    }
+  }
+
+  removeEventListeners() {
+    const playButton = this.shadowRoot.querySelector('.play-button');
+    if (playButton && this._playButtonHandler) {
+      playButton.removeEventListener('click', this._playButtonHandler);
     }
   }
 
@@ -137,7 +161,7 @@ class GameCard extends HTMLElement {
   }
 }
 
-// Define the age-verification custom element
+// Age Verification Component with Shadow DOM
 class AgeVerification extends HTMLElement {
   constructor() {
     super();
@@ -147,6 +171,10 @@ class AgeVerification extends HTMLElement {
   connectedCallback() {
     this.render();
     this.addEventListeners();
+  }
+
+  disconnectedCallback() {
+    this.removeEventListeners();
   }
 
   render() {
@@ -197,6 +225,7 @@ class AgeVerification extends HTMLElement {
           display: flex;
           gap: 1rem;
           justify-content: center;
+          flex-wrap: wrap;
         }
 
         .age-button {
@@ -208,6 +237,7 @@ class AgeVerification extends HTMLElement {
           transition: all 0.3s ease;
           font-size: 1.1rem;
           font-family: 'Courier New', monospace;
+          will-change: transform;
         }
 
         .age-confirm {
@@ -220,6 +250,11 @@ class AgeVerification extends HTMLElement {
           transform: scale(1.05);
         }
 
+        .age-confirm:focus {
+          outline: 2px solid #00ffff;
+          outline-offset: 2px;
+        }
+
         .age-deny {
           background: linear-gradient(45deg, #ff4444, #cc0000);
           color: #ffffff;
@@ -229,14 +264,34 @@ class AgeVerification extends HTMLElement {
           box-shadow: 0 0 25px #ff4444;
           transform: scale(1.05);
         }
+
+        .age-deny:focus {
+          outline: 2px solid #ff4444;
+          outline-offset: 2px;
+        }
+
+        @media (max-width: 768px) {
+          .age-modal-content {
+            padding: 2rem;
+            margin: 1rem;
+          }
+          
+          .age-buttons {
+            flex-direction: column;
+          }
+          
+          .age-button {
+            width: 100%;
+          }
+        }
       </style>
       
-      <div class="age-modal-content">
-        <h2>🔞 Age Verification Required</h2>
-        <p>You must be 18 or older to access this cyber social. This site contains simulated gambling content for entertainment purposes only.</p>
+      <div class="age-modal-content" role="dialog" aria-labelledby="age-title" aria-describedby="age-desc">
+        <h2 id="age-title">🔞 Age Verification Required</h2>
+        <p id="age-desc">You must be 18 or older to access this cyber social. This site contains simulated gambling content for entertainment purposes only.</p>
         <div class="age-buttons">
-          <button class="age-button age-confirm">I am 18+</button>
-          <button class="age-button age-deny">I am under 18</button>
+          <button class="age-button age-confirm" aria-label="Confirm I am 18 or older">I am 18+</button>
+          <button class="age-button age-deny" aria-label="I am under 18 years old">I am under 18</button>
         </div>
       </div>
     `;
@@ -247,31 +302,59 @@ class AgeVerification extends HTMLElement {
     const denyButton = this.shadowRoot.querySelector('.age-deny');
 
     if (confirmButton) {
-      confirmButton.addEventListener('click', () => {
+      this._confirmHandler = () => {
         this.dispatchEvent(new CustomEvent('age-confirmed', {
-          bubbles: true
+          bubbles: true,
+          composed: true
         }));
-      });
+      };
+      confirmButton.addEventListener('click', this._confirmHandler);
     }
 
     if (denyButton) {
-      denyButton.addEventListener('click', () => {
+      this._denyHandler = () => {
         this.dispatchEvent(new CustomEvent('age-denied', {
-          bubbles: true
+          bubbles: true,
+          composed: true
         }));
-      });
+      };
+      denyButton.addEventListener('click', this._denyHandler);
+    }
+  }
+
+  removeEventListeners() {
+    const confirmButton = this.shadowRoot.querySelector('.age-confirm');
+    const denyButton = this.shadowRoot.querySelector('.age-deny');
+
+    if (confirmButton && this._confirmHandler) {
+      confirmButton.removeEventListener('click', this._confirmHandler);
+    }
+
+    if (denyButton && this._denyHandler) {
+      denyButton.removeEventListener('click', this._denyHandler);
     }
   }
 
   show() {
     this.style.display = 'block';
+    this.setAttribute('aria-hidden', 'false');
   }
 
   hide() {
     this.style.display = 'none';
+    this.setAttribute('aria-hidden', 'true');
   }
 }
 
-// Register the custom elements
-customElements.define('game-card', GameCard);
-customElements.define('age-verification', AgeVerification);
+// Register custom elements with error handling
+try {
+  customElements.define('game-card', GameCard);
+  customElements.define('age-verification', AgeVerification);
+} catch (error) {
+  console.error('Failed to register custom elements:', error);
+}
+
+// Export for testing and external use
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { GameCard, AgeVerification };
+}

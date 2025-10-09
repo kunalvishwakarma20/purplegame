@@ -1,0 +1,18 @@
+# GitHub Pages deployment configuration
+# This file is used by GitHub Pages for deployment
+
+# Build command
+npm run build
+
+# Publish directory
+dist/
+
+# Custom domain
+leverageb.online
+
+# Security headers (handled by GitHub Pages automatically)
+# HTTPS enforcement (automatic on GitHub Pages)
+
+# Redirect rules for SPA
+# Note: GitHub Pages doesn't support .htaccess, so we use a custom 404.html
+# that redirects to index.html for SPA routing
