@@ -1,6 +1,6 @@
-# SocialLegendsPlay - Cyber Legends Casino
+# SocialLegendsPlay - Cyber Legends social
 
-A futuristic cyberpunk-themed casino website built with Polymer.js, featuring simulated slot games and neon-soaked aesthetics.
+A futuristic cyberpunk-themed social website built with Polymer.js, featuring simulated slot games and neon-soaked aesthetics.
 
 ## 🌟 Features
 

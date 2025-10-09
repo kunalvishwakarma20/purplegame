@@ -233,7 +233,7 @@ class AgeVerification extends HTMLElement {
       
       <div class="age-modal-content">
         <h2>🔞 Age Verification Required</h2>
-        <p>You must be 18 or older to access this cyber casino. This site contains simulated gambling content for entertainment purposes only.</p>
+        <p>You must be 18 or older to access this cyber social. This site contains simulated gambling content for entertainment purposes only.</p>
         <div class="age-buttons">
           <button class="age-button age-confirm">I am 18+</button>
           <button class="age-button age-deny">I am under 18</button>

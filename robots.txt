@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://sociallegendsplay.com/sitemap.xml
+Sitemap: https://leverageb.online/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1

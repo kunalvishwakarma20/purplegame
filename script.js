@@ -1,25 +1,165 @@
-// Cyber Legends Casino - Main JavaScript with Polymer.js functionality
+// Leverageb social Games - Main JavaScript with Polymer.js functionality
+
+// Hash Routing System
+class HashRouter {
+  constructor() {
+    this.routes = {
+      '': this.loadHomePage.bind(this),
+      'home': this.loadHomePage.bind(this),
+      'contact': this.loadContactPage.bind(this),
+      'privacy': this.loadPrivacyPage.bind(this),
+      'terms': this.loadTermsPage.bind(this),
+      'games': this.loadGamesSection.bind(this),
+      'about': this.loadAboutSection.bind(this)
+    };
+    
+    this.currentRoute = '';
+    this.init();
+  }
+  
+  init() {
+    // Listen for hash changes
+    window.addEventListener('hashchange', () => this.handleRoute());
+    
+    // Handle initial route
+    this.handleRoute();
+  }
+  
+  handleRoute() {
+    const hash = window.location.hash.slice(1); // Remove #
+    const route = hash.split('/')[0]; // Get first part of route
+    
+    if (this.routes[route]) {
+      this.currentRoute = route;
+      this.routes[route]();
+    } else {
+      // Default to home if route not found
+      this.loadHomePage();
+    }
+  }
+  
+  navigateTo(route) {
+    window.location.hash = `#/${route}`;
+  }
+  
+  loadHomePage() {
+    this.showPage('home');
+    this.scrollToSection('');
+  }
+  
+  loadContactPage() {
+    this.showPage('contact');
+  }
+  
+  loadPrivacyPage() {
+    this.showPage('privacy');
+  }
+  
+  loadTermsPage() {
+    this.showPage('terms');
+  }
+  
+  loadGamesSection() {
+    this.showPage('home');
+    setTimeout(() => this.scrollToSection('featured-games'), 100);
+  }
+  
+  loadAboutSection() {
+    this.showPage('home');
+    setTimeout(() => this.scrollToSection('about'), 100);
+  }
+  
+  showPage(pageName) {
+    // Hide all page sections
+    const sections = document.querySelectorAll('.page-section');
+    sections.forEach(section => section.style.display = 'none');
+    
+    // Show the requested page
+    const targetSection = document.getElementById(`${pageName}-page`);
+    if (targetSection) {
+      targetSection.style.display = 'block';
+    }
+  }
+  
+  scrollToSection(sectionId) {
+    if (sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+}
+
+// Initialize router
+let router;
+
+// Preloader functionality
+function hidePreloader() {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('hidden');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 500);
+    }, 1000); // Show preloader for at least 1 second
+  }
+}
+
+// Professional error handling and loading states
+function showLoading(element) {
+  if (element) {
+    element.classList.add('loading');
+  }
+}
+
+function hideLoading(element) {
+  if (element) {
+    element.classList.remove('loading');
+  }
+}
+
+function showError(message, container = null) {
+  const errorDiv = document.createElement('div');
+  errorDiv.className = 'error';
+  errorDiv.textContent = message;
+  
+  if (container) {
+    container.insertBefore(errorDiv, container.firstChild);
+    setTimeout(() => {
+      errorDiv.remove();
+    }, 5000);
+  } else {
+    document.body.appendChild(errorDiv);
+    setTimeout(() => {
+      errorDiv.remove();
+    }, 5000);
+  }
+}
+
+function showSuccess(message, container = null) {
+  const successDiv = document.createElement('div');
+  successDiv.className = 'success';
+  successDiv.textContent = message;
+  
+  if (container) {
+    container.insertBefore(successDiv, container.firstChild);
+    setTimeout(() => {
+      successDiv.remove();
+    }, 3000);
+  } else {
+    document.body.appendChild(successDiv);
+    setTimeout(() => {
+      successDiv.remove();
+    }, 3000);
+  }
+}
 
 // Game data
 const games = [
-  {
-    id: 1,
-    name: "Book of Gold: Multichance",
-    image: "https://www.playson.com/fmc/400-400/6a5b/2bbc/9b5a/book_of_gold_multichance.webp",
-    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=book_of_gold_multichance_mob&lang=en"
-  },
-  {
-    id: 2,
-    name: "Solar King",
-    image: "https://www.playson.com/fmc/400-400/ea00/10ac/f14c/solar_king(1).webp",
-    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=solar_king_mob&lang=en"
-  },
-  {
-    id: 3,
-    name: "5 Super Sevens & Fruits",
-    image: "https://www.playson.com/fmc/400-400/facf/7a9b/f55e/super_seven_and_fruits_5_lines.webp",
-    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=5_super_sevens_n_fruits_mob&lang=en"
-  },
   {
     id: 4,
     name: "Burning Wins: Classic 5 Lines",
@@ -33,12 +173,6 @@ const games = [
     provider: "Playson",
     image: "https://www.playson.com/fmc/400-400/af04/99bc/42b4/joker_expand_5_lines.webp",
     iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=joker_expand_mob&lang=en"
-  },
-  {
-    id: 6,
-    name: "Wolf Power: Hold and Win",
-    image: "https://www.playson.com/fmc/400-400/9ea7/5c2b/5bef/wolf_power(1).webp",
-    iframe: "https://xplatformwl-lrs.box-int-54f2g.com/launch?key=TEST1100000&partner=playsonsite-prod&wl=pl_gate&gameName=wolf_power_mob&lang=en"
   }
 ];
 
@@ -58,6 +192,9 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function initializeApp() {
+  // Initialize hash router
+  router = new HashRouter();
+  
   // Initialize Polymer components
   initializePolymerComponents();
   
@@ -74,6 +211,9 @@ function initializeApp() {
   
   // Initialize animations
   initializeAnimations();
+  
+  // Hide preloader when everything is loaded
+  hidePreloader();
 }
 
 function initializePolymerComponents() {
@@ -106,6 +246,15 @@ function confirmAge() {
   
   // Enable game interactions
   enableGameInteractions();
+  
+  // Open pending game modal if there is one
+  if (window.pendingGameId) {
+    const gameId = window.pendingGameId;
+    window.pendingGameId = null;
+    setTimeout(() => {
+      openGameModal(gameId);
+    }, 300); // Small delay for smooth transition
+  }
 }
 
 function denyAge() {
@@ -166,15 +315,25 @@ function createGameModal(game) {
 }
 
 function openGameModal(gameId) {
+  // Check if age verification is needed
   if (!ageVerified && isHomePage()) {
     showAgeVerification();
+    // Store the gameId to open after age verification
+    window.pendingGameId = gameId;
     return;
   }
   
+  // Open the game modal
   const modalId = `gameModal${gameId}`;
   const modal = document.getElementById(modalId);
   
   if (modal) {
+    // Show loading state
+    const playButton = document.querySelector(`[data-game-id="${gameId}"] .play-button`);
+    if (playButton) {
+      showLoading(playButton);
+    }
+    
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
     
@@ -185,8 +344,18 @@ function openGameModal(gameId) {
       setTimeout(() => {
         iframe.style.opacity = '1';
         iframe.style.transition = 'opacity 0.5s ease';
-      }, 100);
+        
+        // Hide loading state
+        if (playButton) {
+          hideLoading(playButton);
+        }
+        
+        // Show success message
+        showSuccess('Game loaded successfully!');
+      }, 1000);
     }
+  } else {
+    showError('Game not found. Please try again.');
   }
 }
 
@@ -210,7 +379,7 @@ function initializeSmoothScrolling() {
   if (ctaButton) {
     ctaButton.addEventListener('click', function(e) {
       e.preventDefault();
-      const gamesSection = document.querySelector('.games-section');
+      const gamesSection = document.querySelector('.featured-games-section');
       if (gamesSection) {
         gamesSection.scrollIntoView({ 
           behavior: 'smooth',
@@ -275,16 +444,30 @@ function handleContactForm(event) {
   const email = formData.get('email');
   const message = formData.get('message');
   
+  // Basic validation
+  if (!name || !email || !message) {
+    showError('Please fill in all required fields.');
+    return;
+  }
+  
+  if (!isValidEmail(email)) {
+    showError('Please enter a valid email address.');
+    return;
+  }
+  
   // Simulate form submission
   const submitButton = event.target.querySelector('button[type="submit"]');
   const originalText = submitButton.textContent;
   
   submitButton.textContent = 'Sending Signal...';
   submitButton.disabled = true;
+  showLoading(submitButton);
   
   setTimeout(() => {
+    hideLoading(submitButton);
     submitButton.textContent = 'Signal Sent!';
     submitButton.style.background = 'linear-gradient(45deg, #00ff00, #00cc00)';
+    showSuccess('Message sent successfully! We\'ll get back to you soon.');
     
     setTimeout(() => {
       submitButton.textContent = originalText;
@@ -293,6 +476,12 @@ function handleContactForm(event) {
       event.target.reset();
     }, 2000);
   }, 1500);
+}
+
+// Email validation function
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
 }
 
 // Utility function to generate game cards HTML using Polymer components

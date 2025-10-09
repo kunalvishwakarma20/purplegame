@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Leverageb</title>
+    <meta name="description" content="The page you're looking for doesn't exist. Return to Leverageb for simulated social games.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ff0080">
+    <meta name="msapplication-TileColor" content="#ff0080">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- 404 Page Specific Styles -->
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            position: relative;
+        }
+        
+        .error-content {
+            max-width: 600px;
+            padding: var(--space-2xl);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 0, 128, 0.3);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .error-code {
+            font-size: 8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff0080, #ff1493, #ff00ff, #00ffff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 0, 128, 0.8);
+            animation: neonGlow 3s ease-in-out infinite alternate, gradientShift 4s ease-in-out infinite;
+            margin-bottom: var(--space-lg);
+            line-height: 1;
+        }
+        
+        .error-title {
+            font-size: 2.5rem;
+            color: var(--neon-pink);
+            margin-bottom: var(--space-lg);
+            text-shadow: 0 0 20px var(--neon-pink);
+        }
+        
+        .error-message {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xl);
+            line-height: 1.6;
+        }
+        
+        .error-actions {
+            display: flex;
+            gap: var(--space-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .error-button {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-hot-pink));
+            color: var(--text-primary);
+            padding: var(--space-md) var(--space-xl);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .error-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(45deg, var(--neon-hot-pink), var(--neon-magenta));
+        }
+        
+        .error-button.secondary {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-blue));
+        }
+        
+        .error-button.secondary:hover {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-cyan));
+        }
+        
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 128, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 128, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: cyberGrid 20s linear infinite;
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            
+            .error-title {
+                font-size: 2rem;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .error-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    
+    <div class="error-page">
+        <div class="error-content">
+            <div class="error-code">404</div>
+            <h1 class="error-title">Cyber Signal Lost</h1>
+            <p class="error-message">
+                The page you're looking for has vanished into the digital void. 
+                It might have been corrupted by cyber interference or never existed in this dimension.
+            </p>
+            <div class="error-actions">
+                <a href="/" class="error-button">Return to Base</a>
+                <a href="/#featured-games" class="error-button secondary">Play Games</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,21 +1,28 @@
 {
-  "name": "sociallegendsplay",
+  "name": "leverageb",
   "version": "1.0.0",
-  "description": "Cyber Legends Casino - Static Website",
+  "description": "Leverageb - Simulated social Games for Entertainment | 18+ Only",
   "main": "index.html",
   "scripts": {
     "start": "polymer serve",
-    "build": "polymer build",
-    "serve": "polymer serve"
+    "build": "mkdir -p dist && html-minifier index.html -o dist/index.html --remove-comments --collapse-whitespace --minify-css --minify-js && cssnano styles.css dist/styles.css && terser script.js -o dist/script.js && terser components.js -o dist/components.js && cp -r *.svg dist/ && cp manifest.json dist/ && cp sw.js dist/",
+    "build:dev": "polymer build",
+    "serve": "polymer serve",
+    "minify": "npm run build",
+    "test": "echo 'No tests specified'"
   },
   "dependencies": {
     "@polymer/polymer": "^3.5.1",
     "@webcomponents/webcomponentsjs": "^2.6.0"
   },
   "devDependencies": {
-    "polymer-cli": "^1.9.11"
+    "polymer-cli": "^1.9.11",
+    "html-minifier": "^4.0.0",
+    "cssnano": "^6.0.1",
+    "cssnano-cli": "^1.0.5",
+    "terser": "^5.19.2"
   },
-  "keywords": ["casino", "cyberpunk", "static", "website"],
-  "author": "SocialLegendsPlay",
+  "keywords": ["simulated social games", "entertainment", "cyberpunk", "gaming", "18+", "leverageb"],
+  "author": "Leverageb",
   "license": "MIT"
 }
